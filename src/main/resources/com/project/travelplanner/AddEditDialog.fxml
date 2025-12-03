@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="450" spacing="20" styleClass="root-pane" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17" fx:controller="com.project.travelplanner.AddEditController">
+    <padding>
+        <Insets bottom="30" left="30" right="30" top="30" />
+    </padding>
+
+    <GridPane hgap="15" vgap="15">
+        <Label text="Destinazione:" style="-fx-text-fill: -fx-text-light;" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="titleField" prefWidth="250" styleClass="dark-input" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Data Inizio:" style="-fx-text-fill: -fx-text-light;" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <DatePicker fx:id="startDatePicker" styleClass="dark-input" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Data Fine:" style="-fx-text-fill: -fx-text-light;" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <DatePicker fx:id="endDatePicker" styleClass="dark-input" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Immagine:" style="-fx-text-fill: -fx-text-light;" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <Button text="Scegli..." onAction="#handleChooseImage" style="-fx-background-color: -fx-secondary-dark; -fx-text-fill: -fx-text-light; -fx-border-color: #2c5c7a; -fx-border-radius: 5;" />
+            <ImageView fx:id="previewImage" fitWidth="40" fitHeight="40" preserveRatio="false" />
+        </HBox>
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="15">
+        <Button fx:id="btnDelete" managed="false" onAction="#handleDelete" style="-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-background-radius: 20;" text="Elimina" visible="false" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button onAction="#handleCancel" style="-fx-background-color: transparent; -fx-text-fill: -fx-text-light; -fx-border-color: -fx-text-light; -fx-border-radius: 20; -fx-background-radius: 20;" text="Annulla" />
+        <Button onAction="#handleSave" style="-fx-background-color: -fx-accent-orange; -fx-text-fill: -fx-primary-dark; -fx-font-weight: bold; -fx-background-radius: 20;" text="Salva" />
+    </HBox>
+
+</VBox>

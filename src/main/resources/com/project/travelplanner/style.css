@@ -1,0 +1,205 @@
+/* =========================================
+   1. COLORI GLOBALI E FONT BASE
+   ========================================= */
+* {
+    -fx-primary-dark: #0a2e45;   /* Blu notte scuro (Sfondo principale) */
+    -fx-secondary-dark: #0d3a57; /* Blu leggermente più chiaro (Sfondo input/header) */
+
+    /* Palette Arancione */
+    -fx-accent-orange: #fb8500;  /* Arancione scuro */
+    -fx-accent-yellow: #ffb703;  /* Giallo ambra */
+
+    -fx-card-blue: #81d4fa;      /* Azzurro chiaro (Sfondo Card) */
+    -fx-text-light: #e0e0e0;     /* Bianco/Grigio chiaro (Testo su sfondo scuro) */
+
+    -fx-font-family: 'Segoe UI', sans-serif;
+}
+
+/* =========================================
+   2. LAYOUT GENERALE
+   ========================================= */
+.root-pane {
+    -fx-background-color: -fx-primary-dark;
+}
+
+.header-container {
+    -fx-padding: 20px;
+    -fx-background-color: -fx-primary-dark;
+    /* Piccola ombra sotto l'header */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 5);
+}
+
+/* =========================================
+   3. TITOLO BICOLORE
+   ========================================= */
+.title-travel {
+    -fx-text-fill: -fx-accent-orange; /* Arancione */
+    -fx-effect: dropshadow(one-pass-box, rgba(0,0,0,0.5), 3, 0, 0, 2);
+}
+
+.title-planner {
+    -fx-text-fill: -fx-accent-yellow; /* Giallo */
+    -fx-effect: dropshadow(one-pass-box, rgba(0,0,0,0.5), 3, 0, 0, 2);
+}
+
+/* =========================================
+   4. TAB PANE (Schede In Arrivo/Passati)
+   ========================================= */
+.custom-tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: transparent; /* Rimuove lo sfondo grigio di default */
+}
+
+.custom-tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 10px 20px;
+    -fx-border-width: 0 0 3px 0; /* Linea sotto solo */
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.custom-tab-pane .tab:selected {
+    -fx-border-color: -fx-accent-orange; /* Linea arancione quando selezionato */
+}
+
+.custom-tab-pane .tab .tab-label {
+    -fx-text-fill: derive(-fx-text-light, -30%); /* Grigio quando non selezionato */
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.custom-tab-pane .tab:selected .tab-label {
+    -fx-text-fill: -fx-accent-orange; /* Arancione quando selezionato */
+}
+
+/* =========================================
+   5. SCROLL PANE & CONTENITORI
+   ========================================= */
+.dark-scroll-pane, .dark-scroll-pane .viewport {
+    -fx-background-color: -fx-primary-dark;
+}
+
+.card-container {
+    -fx-background-color: -fx-primary-dark;
+}
+
+/* =========================================
+   6. CARD VIAGGIO
+   ========================================= */
+.travel-card-horizontal {
+    -fx-background-color: -fx-card-blue;
+    -fx-background-radius: 20px;
+    -fx-padding: 10px;
+    /* Ombra leggera di base */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);
+}
+
+.card-destination {
+    -fx-text-fill: #e65100; /* Arancione scuro */
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.card-details {
+    -fx-text-fill: #01579b; /* Blu scuro */
+    -fx-font-size: 14px;
+}
+
+/* =========================================
+   7. BADGE CONTO ALLA ROVESCIA
+   ========================================= */
+.countdown-badge {
+    -fx-background-radius: 15px;
+    -fx-padding: 5px 12px;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(one-pass-box, rgba(0,0,0,0.2), 2, 0, 0, 1);
+}
+
+.badge-urgent { -fx-background-color: #ff1744; } /* Rosso acceso */
+.badge-soon   { -fx-background-color: #ff9100; } /* Arancione */
+.badge-far    { -fx-background-color: #00c853; } /* Verde */
+.badge-past   { -fx-background-color: #78909c; } /* Grigio */
+
+/* =========================================
+   8. PULSANTE FLOTTANTE + (FIX STABILITÀ)
+   ========================================= */
+.floating-add-button {
+    -fx-background-color: -fx-accent-orange;
+    -fx-text-fill: -fx-primary-dark;
+
+    /* Forma a cerchio */
+    -fx-background-radius: 50%;
+
+    /* Dimensioni FISSE per evitare tremolii */
+    -fx-min-width: 70px;
+    -fx-min-height: 70px;
+    -fx-max-width: 70px;
+    -fx-max-height: 70px;
+    -fx-pref-width: 70px;
+    -fx-pref-height: 70px;
+
+    /* Reset padding e allineamento */
+    -fx-padding: 0;
+    -fx-alignment: CENTER;
+
+    /* Stile testo */
+    -fx-font-weight: bold;
+    -fx-font-size: 36px;
+
+    /* Ombra profonda */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 10, 0, 0, 5);
+    -fx-cursor: hand;
+}
+
+.floating-add-button:hover {
+    -fx-background-color: #fb8c00;
+    -fx-scale-x: 1.1; /* Zoom 10% */
+    -fx-scale-y: 1.1;
+}
+
+.floating-add-button:pressed {
+    -fx-background-color: #e65100;
+    -fx-scale-x: 0.95; /* Effetto click */
+    -fx-scale-y: 0.95;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}
+
+/* =========================================
+   9. INPUT FIELDS (LOGIN, REGISTRAZIONE, DIALOGO)
+   ========================================= */
+.dark-input {
+    -fx-background-color: -fx-secondary-dark;
+    -fx-text-fill: -fx-text-light;
+    -fx-prompt-text-fill: derive(-fx-text-light, -40%);
+    -fx-border-color: #2c5c7a;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 8px;
+}
+
+.dark-input:focused {
+    -fx-border-color: -fx-accent-orange; /* Bordo arancione al focus */
+    -fx-effect: dropshadow(three-pass-box, rgba(251, 133, 0, 0.3), 5, 0, 0, 0);
+}
+
+/* Stile specifico per DatePicker scuro */
+.date-picker .text-field {
+    -fx-background-color: -fx-secondary-dark;
+    -fx-text-fill: -fx-text-light;
+    -fx-background-radius: 10 0 0 10;
+    -fx-border-radius: 10 0 0 10;
+}
+
+.date-picker .button {
+    -fx-background-color: -fx-secondary-dark;
+    -fx-border-color: #2c5c7a;
+    -fx-border-width: 1px 1px 1px 0;
+    -fx-background-radius: 0 10 10 0;
+    -fx-border-radius: 0 10 10 0;
+    -fx-cursor: hand;
+}
+
+.date-picker .button .arrow {
+    -fx-background-color: -fx-accent-orange;
+}
